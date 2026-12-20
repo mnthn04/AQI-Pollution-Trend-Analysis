@@ -1,0 +1,50 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# Generated Database & Temporary Data Artifacts
+# (aqi_warehouse.db is rebuilt automatically from data/city_day.csv via src/etl_pipeline.py)
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/temp_aqi.parquet
+*.parquet
+
+# Environment Variables & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Streamlit Local Secrets (keep .streamlit/config.toml tracked)
+.streamlit/secrets.toml
+
+# Logs & Temporary / Lock Files
+*.log
+*.tmp
+*.bak
+~$*.pptx
+~$*.docx
+~$*.xlsx
+
+# IDE & Editor Configurations
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
