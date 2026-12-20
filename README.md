@@ -49,7 +49,8 @@ An end-to-end environmental data science and time series forecasting platform an
 │   └── update_dataset_2024.py                   # Ahmedabad CO calibration & 2020–2024 extension
 ├── AQI_Pollution_Trend_Analysis_Presentation.pptx
 ├── requirements.txt
-├── run_dashboard.bat                            # Windows one-click launcher
+├── run_dashboard.bat                            # Windows launcher (auto-triggers setup if needed)
+├── setup_and_run.ps1                            # Automated setup, verification & launch script
 └── README.md
 ```
 
@@ -66,7 +67,32 @@ git clone https://github.com/mnthn04/AQI-Pollution-Trend-Analysis.git
 cd AQI-Pollution-Trend-Analysis
 ```
 
-### 2. Create a Virtual Environment & Install Dependencies
+### 2. Option A — Automated Setup, Verification & Launch (Windows, Recommended)
+
+Run [`setup_and_run.ps1`](setup_and_run.ps1) right after cloning (or double-click [`run_dashboard.bat`](run_dashboard.bat)):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup_and_run.ps1
+```
+
+What it does automatically (and safely re-checks on every run):
+1. Verifies Python 3.9+ is installed on your system.
+2. Creates `.\venv` if missing (or verifies the existing virtual environment).
+3. Verifies every dependency in `requirements.txt` and installs any missing or outdated packages.
+4. Verifies `data\city_day.csv` is present (downloading and calibrating it if missing).
+5. Verifies `data\aqi_warehouse.db` exists and contains populated records (running `src\etl_pipeline.py` automatically if missing or incomplete).
+6. Checks `app\dashboard.py` syntax and launches the Streamlit dashboard via [`run_dashboard.bat`](run_dashboard.bat).
+
+> **Tip:** To run all environment and database checks without starting the server, pass `-VerifyOnly`:
+> ```powershell
+> powershell -ExecutionPolicy Bypass -File .\setup_and_run.ps1 -VerifyOnly
+> ```
+
+---
+
+### 3. Option B — Manual Setup (Windows / macOS / Linux)
+
+#### Create a Virtual Environment & Install Dependencies
 
 **Windows (PowerShell):**
 ```powershell
@@ -82,7 +108,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Build the SQLite Data Warehouse (Optional)
+#### Build the SQLite Data Warehouse (Optional)
 
 `app/dashboard.py` builds `data/aqi_warehouse.db` automatically if missing, or you can run the ELT pipeline explicitly:
 
@@ -90,7 +116,7 @@ pip install -r requirements.txt
 python src/etl_pipeline.py
 ```
 
-### 4. Launch the Dashboard
+#### Launch the Dashboard
 
 ```bash
 streamlit run app/dashboard.py
